@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Film Display"; src: url("assets/fonts/GFSBaskerville.otf") format("opentype"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Film UI"; src: url("assets/fonts/FreeSans.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+      :root {
+        --ink: #f3ece2;
+        --dim: rgba(243, 236, 226, 0.72);
+        --ground: #000;
+        --font-display: "Film Display", serif;
+        --font-ui: "Film UI", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      .clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .shot { overflow: hidden; }
+      .shot img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; transform-origin: 50% 50%; will-change: transform; }
+      .bar { position: absolute; left: 0; width: 1920px; height: 139px; background: #000; z-index: 50; }
+      .bar.top { top: 0; }
+      .bar.bottom { bottom: 0; }
+      .vignette { position: absolute; inset: 0; z-index: 40; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.42) 100%); }
+      .caption { position: absolute; left: 104px; bottom: 176px; z-index: 60; color: var(--dim); font-family: var(--font-ui); font-size: 21px; letter-spacing: 0.26em; text-transform: uppercase; }
+      .caption i { font-style: normal; color: rgba(243, 236, 226, 0.45); margin-right: 18px; }
+      #title { z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); }
+      #title h1 { font-family: var(--font-display); font-weight: 400; font-size: 118px; letter-spacing: 0.2em; margin-right: -0.2em; }
+      #title p { margin-top: 30px; font-family: var(--font-ui); font-size: 22px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--dim); }
+      #title .rule { width: 120px; height: 1px; background: rgba(243, 236, 226, 0.55); margin-top: 34px; }
+      #end { z-index: 80; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); }
+      #end h2 { font-family: var(--font-display); font-weight: 400; font-size: 64px; letter-spacing: 0.16em; }
+      #end p { margin-top: 26px; font-family: var(--font-ui); font-size: 20px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="66" data-width="1920" data-height="1080">
+      <div class="clip shot" id="s1" data-start="0" data-duration="8.5" data-track-index="0"><img src="assets/film_overview.png" alt="" /></div>
+      <div class="clip shot" id="s2" data-start="7.5" data-duration="8.5" data-track-index="1"><img src="assets/film_establishing.png" alt="" /></div>
+      <div class="clip shot" id="s3" data-start="15" data-duration="8.5" data-track-index="0"><img src="assets/film_approach.png" alt="" /></div>
+      <div class="clip shot" id="s4" data-start="22.5" data-duration="8.5" data-track-index="1"><img src="assets/film_face.png" alt="" /></div>
+      <div class="clip shot" id="s5" data-start="30" data-duration="8.5" data-track-index="0"><img src="assets/film_gorgeMouth.png" alt="" /></div>
+      <div class="clip shot" id="s6" data-start="37.5" data-duration="8.5" data-track-index="1"><img src="assets/film_gorge.png" alt="" /></div>
+      <div class="clip shot" id="s7" data-start="45" data-duration="8.5" data-track-index="0"><img src="assets/film_basin.png" alt="" /></div>
+      <div class="clip shot" id="s8" data-start="52.5" data-duration="10.5" data-track-index="1"><img src="assets/film_panorama.png" alt="" /></div>
+
+      <div class="vignette"></div>
+      <div class="bar top"></div>
+      <div class="bar bottom"></div>
+
+      <div class="clip caption" id="c1" data-start="0" data-duration="8.5" data-track-index="2"><i>01</i>The Qilian foothills, looking west</div>
+      <div class="clip caption" id="c2" data-start="7.5" data-duration="8.5" data-track-index="3"><i>02</i>The trunk valley</div>
+      <div class="clip caption" id="c3" data-start="15" data-duration="8.5" data-track-index="2"><i>03</i>Low over the ridges</div>
+      <div class="clip caption" id="c4" data-start="22.5" data-duration="8.5" data-track-index="3"><i>04</i>A slope at drone range</div>
+      <div class="clip caption" id="c5" data-start="30" data-duration="8.5" data-track-index="2"><i>05</i>The canyon opens</div>
+      <div class="clip caption" id="c6" data-start="37.5" data-duration="8.5" data-track-index="3"><i>06</i>Inside the canyon</div>
+      <div class="clip caption" id="c7" data-start="45" data-duration="8.5" data-track-index="2"><i>07</i>The basin</div>
+      <div class="clip caption" id="c8" data-start="52.5" data-duration="10.5" data-track-index="3"><i>08</i>Toward the range</div>
+
+      <div class="clip" id="title" data-start="0" data-duration="7" data-track-index="4">
+        <h1>ZHANGYE DANXIA</h1>
+        <div class="rule"></div>
+        <p>A procedural drone flight &middot; terrain study</p>
+      </div>
+
+      <div class="clip" id="end" data-start="59.5" data-duration="6.5" data-track-index="5">
+        <h2>ZHANGYE DANXIA</h2>
+        <p>Three.js &middot; zero external assets &middot; rendered with HyperFrames</p>
+      </div>
+
+      <audio class="clip" id="wind" data-start="0" data-duration="66" data-track-index="6" data-volume="0.7" data-fade-in="3" data-fade-out="4" src="assets/wind.wav"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const shots = [
+        ["#s1", 0, 8.5, 1.05, 1.17, -26, 12, 24, -10],
+        ["#s2", 7.5, 8.5, 1.14, 1.04, 20, -8, -22, 10],
+        ["#s3", 15, 8.5, 1.05, 1.16, -18, 14, 26, -12],
+        ["#s4", 22.5, 8.5, 1.16, 1.05, 24, 10, -20, -8],
+        ["#s5", 30, 8.5, 1.05, 1.17, 22, 8, -24, -10],
+        ["#s6", 37.5, 8.5, 1.05, 1.18, 0, 16, 0, -18],
+        ["#s7", 45, 8.5, 1.15, 1.04, -24, 6, 22, -6],
+        ["#s8", 52.5, 10.5, 1.04, 1.15, -16, 10, 18, -12],
+      ];
+      for (const [id, start, dur, s0, s1, x0, y0, x1, y1] of shots) {
+        // slow push or pull with a drift; no easing so the motion never appears to stop
+        tl.fromTo(id + " img", { scale: s0, x: x0, y: y0 }, { scale: s1, x: x1, y: y1, duration: dur, ease: "none" }, start);
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 1.3, ease: "power1.inOut" }, start);
+        if (start + dur < 66) tl.to(id, { opacity: 0, duration: 1.3, ease: "power1.inOut" }, start + dur - 1.3);
+        const c = "#c" + id.slice(2);
+        tl.fromTo(c, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, start + 1.7);
+        tl.to(c, { opacity: 0, duration: 0.8, ease: "power1.in" }, start + dur - 2.2);
+      }
+      tl.fromTo("#title", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power2.out" }, 1.0);
+      tl.to("#title", { opacity: 0, duration: 1.0, ease: "power1.in" }, 5.6);
+      tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "power1.inOut" }, 59.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
