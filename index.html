@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zhangye Danxia — drone flight</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0907; overflow: hidden; }
+  canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #d8c3a5; font: 300 15px/1.4 system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase;
+    background: #0b0907; transition: opacity 1.2s ease; pointer-events: none; }
+  #loading.done { opacity: 0; }
+  #bar { position: absolute; left: 50%; bottom: 46%; width: 180px; height: 1px; margin-left: -90px; background: #3a2c20; }
+  #bar i { display: block; height: 100%; width: 0; background: #d8a36a; transition: width .2s linear; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="loading"><span id="label">Shaping the mountains</span><div id="bar"><i></i></div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
